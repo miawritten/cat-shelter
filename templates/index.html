@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ shelter_name }}</title>
+    <style>
+        body {
+            font-family: -apple-system, sans-serif;
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background-color: #fdf6f0;
+            color: #333;
+        }
+
+        h1 {
+            color: #e08b6f;
+        }
+
+        li {
+            font-size: 18px;
+            margin: 12px 0;
+        }
+
+        form {
+            display: inline;
+        }
+
+        .add-form {
+            display: block;
+            margin-top: 30px;
+        }
+
+        input,
+        button {
+            font-size: 15px;
+            padding: 5px;
+        }
+
+        .del {
+            color: #c0392b;
+            margin-left: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{{ shelter_name }}</h1>
+    <p>We have {{ cats|length }} cats:</p>
+    <ul>
+        {% for cat in cats %}
+        <li>
+            {{ cat.name }} —
+            <form method="post" action="/update">
+                <input type="hidden" name="id" value="{{ cat.id }}">
+                <input name="energy" type="number" value="{{ cat.energy }}" style="width:60px">
+                <button type="submit">update</button>
+            </form>
+            <form method="post" action="/delete">
+                <input type="hidden" name="id" value="{{ cat.id }}">
+                <button type="submit" class="del">delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <form method="post" action="/add" class="add-form">
+        <input name="name" placeholder="Cat name" required>
+        <input name="energy" type="number" value="10">
+        <button type="submit">Add cat</button>
+    </form>
+</body>
+
+</html>
